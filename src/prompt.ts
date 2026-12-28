@@ -28,9 +28,7 @@ function describeField(field: FieldSpec): string {
       constraints.push(`exactly one of: ${describeOptions(field)}`);
       break;
     case 'multiselect':
-      constraints.push(
-        `array, values from: ${describeOptions(field)}`,
-      );
+      constraints.push(`array, values from: ${describeOptions(field)}`);
       break;
     case 'boolean':
       constraints.push('boolean (true or false)');
