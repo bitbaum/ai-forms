@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- The model is told the label of every option of a choice, not only its value. Before, a form with
+  options such as `own` and `free` was filled by guessing what they mean.
+
 ## Renamed — `ai-forms` is now `@bitbaum/ai-forms`
 
 Same code, same version, same repository; the package now lives under the

@@ -1,5 +1,15 @@
 import type { AssistIntent, AssistTurn, FieldSpec, FormSuggestion } from './types.js';
 
+/**
+ * The values a choice may take, each with its label where that says more: a
+ * model shown only `own, free, other` has to guess what they mean, and guesses.
+ */
+function describeOptions(field: FieldSpec): string {
+  return (field.options ?? [])
+    .map(({ value, label }) => (label && label !== value ? `${value} ("${label}")` : value))
+    .join(', ');
+}
+
 /** Render one field the way the model needs to see it: name, type, rules, examples. */
 function describeField(field: FieldSpec): string {
   const constraints: string[] = [];
@@ -15,12 +25,10 @@ function describeField(field: FieldSpec): string {
       if (field.max !== undefined) constraints.push(`maximum ${field.max}`);
       break;
     case 'select':
-      constraints.push(`exactly one of: ${(field.options ?? []).map((o) => o.value).join(', ')}`);
+      constraints.push(`exactly one of: ${describeOptions(field)}`);
       break;
     case 'multiselect':
-      constraints.push(
-        `array, values from: ${(field.options ?? []).map((o) => o.value).join(', ')}`,
-      );
+      constraints.push(`array, values from: ${describeOptions(field)}`);
       break;
     case 'boolean':
       constraints.push('boolean (true or false)');
