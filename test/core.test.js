@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   defineFields,
+  describeFields,
   mergeValues,
   sanitizeValues,
   parseAssistResponse,
@@ -370,4 +371,16 @@ test('the handler routes intent "suggest" through the same registry and authoriz
     ok: true,
     suggestions: [{ label: 'Shorter', instruction: 'Shorten it' }],
   });
+});
+
+test('the model is told what each option of a choice means', () => {
+  const text = describeFields([
+    {
+      name: 'who',
+      label: 'Passport',
+      type: 'select',
+      options: [{ value: 'own', label: 'Swiss' }, { value: 'other' }],
+    },
+  ]);
+  assert.match(text, /exactly one of: own \("Swiss"\), other/);
 });
